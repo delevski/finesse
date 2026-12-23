@@ -8,6 +8,16 @@ const SRC = "registry/finesse";
 const OUT = "docs/r";
 
 const META = {
+  "agent-bot": {
+    title: "Agent Bot",
+    titleHe: "סוכן תלת־ממדי",
+    description: "(Blender) רובוט תלת־ממדי בזמן אמת: מחכה, חושב וחוגג בקליפים אפויים, הראש עוקב אחרי הסמן והזוהר לוקח את צבע המותג.",
+    dependencies: ["three"],
+    devDependencies: ["@types/three"],
+  },
+  "vault-lock": { title: "Vault Lock", titleHe: "מנעול כספת", description: "(Blender) מנעול מרונדר שבאמת נפתח: החוגה מסתובבת, הטבעת מוריקה והקשת קופצת. מתהפך באמצע הדרך." },
+  "turntable": { title: "Turntable", titleHe: "מוצר מסתובב", description: "(Blender) מוצר מרונדר שמסובבים באצבע, עם מהירות זריקה, האטה ושליטה מהמקלדת." },
+  "parcel-box": { title: "Parcel Box", titleHe: "קופסת הפתעה", description: "(Blender) מצב ריק עם תמורה: קופסה סגורה שנפתחת בפיצוץ כשהפריט הראשון מגיע, ונארזת חזרה כשהרשימה מתרוקנת." },
   "spring-dropdown": { title: "Spring Dropdown", titleHe: "דרופדאון קפיצי", description: "תפריט שנפתח בקסקדה עם אוברשוט קפיצי, פריט אחר פריט." },
   "command-button": { title: "Command Button", titleHe: "כפתור פקודה", description: "כפתור בסגנון Cmd+K עם צ'יפים נוצצים שפועם כשלוחצים על הקיצור האמיתי." },
   "springy-input": { title: "Springy Input", titleHe: "שדה קפיצי", description: "אינפוט שקופץ בפוקוס, תווית צפה, ורעידה פיזית על קלט שגוי." },
@@ -193,6 +203,8 @@ for (const file of readdirSync(SRC).filter((f) => f.endsWith(".tsx")).sort()) {
     type: "registry:component",
     title: meta.title,
     description: meta.description,
+    ...(meta.dependencies && { dependencies: meta.dependencies }),
+    ...(meta.devDependencies && { devDependencies: meta.devDependencies }),
     files: [
       {
         path: `components/finesse/${file}`,
