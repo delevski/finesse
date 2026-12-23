@@ -3,12 +3,12 @@
 const INFO={name:"finesse-mcp",version:"1.0.0"};
 const PROTO="2025-06-18";
 const INSTRUCTIONS=[
- "finesse is a library of 94 animated, RTL-first Hebrew UI components for Next.js + shadcn/ui + Tailwind + Framer Motion.",
+ "finesse is a library of 98 animated, RTL-first Hebrew UI components for Next.js + shadcn/ui + Tailwind + Framer Motion.",
  "Use search_components to find a component by keyword (English or Hebrew), get_component to fetch its full TSX source, and get_usage for install instructions.",
  "Every component ships as a shadcn registry item and can also be installed with: npx shadcn@latest add https://finesse-demo.orworkdelevski.workers.dev/r/<name>.json",
 ].join(" ");
 const TOOLS=[
- {name:"list_components",description:"List all 94 finesse components (name + title).",
+ {name:"list_components",description:"List all 98 finesse components (name + title).",
   inputSchema:{type:"object",properties:{},additionalProperties:false}},
  {name:"search_components",description:"Search finesse components by keyword in name, title or description (English or Hebrew). Returns up to 10 matches.",
   inputSchema:{type:"object",properties:{query:{type:"string",description:"keyword, e.g. 'menu', 'button', 'תפריט', 'טעינה'"}},required:["query"],additionalProperties:false}},
@@ -25,7 +25,7 @@ const USAGE=[
  "Or copy the TSX from get_component into components/finesse/<name>.tsx.",
  "",
  "Requirements: Tailwind CSS and framer-motion (most components animate via Motion). Components are 'use client' and dir=rtl aware; Hebrew labels are built in and easy to replace.",
- "Browse all 94 with live demos: https://delevski.github.io/finesse/",
+ "Browse all 98 with live demos: https://delevski.github.io/finesse/",
  "Registry index: https://finesse-demo.orworkdelevski.workers.dev/r/<name>.json (one JSON per component, shadcn schema).",
 ].join("\n");
 function text(t){return {content:[{type:"text",text:t}]};}

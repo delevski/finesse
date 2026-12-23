@@ -1,6 +1,6 @@
 # finesse
 
-![finesse - 94 animated RTL Hebrew components for shadcn/ui](docs/social-preview.png)
+![finesse - 98 animated RTL Hebrew components for shadcn/ui](docs/social-preview.png)
 
 **A design skill pack that makes coding agents ship polished, animated, RTL-aware interfaces - instead of library defaults.**
 
@@ -51,7 +51,7 @@ Or just say *"make this look designed"* in a project where the skill is installe
 
 ## Signature components - drop-in via shadcn registry
 
-94 animated components in the registry (108 live demos across the four galleries), installable straight into any shadcn/ui project:
+98 animated components in the registry (112 live demos across the five galleries), installable straight into any shadcn/ui project:
 
 | fan-drawer | swipe-stack | liquid-tabs |
 | --- | --- | --- |
@@ -63,6 +63,30 @@ npx shadcn@latest add https://finesse-demo.orworkdelevski.workers.dev/r/fan-draw
 
 Available: `fan-drawer`, `swipe-stack`, `liquid-tabs`, `toast-physics`, `tilt-card`, `text-scramble`, `otp-input`, `flip-dialog`, `odometer`, `playground`, `pull-refresh`, `split-flap`, `empty-robot`, `cmd-palette`, `swipe-actions`, `step-walker`, `peel-skeleton`, `voice-note`, `sunset-toggle`, plus the motion gallery inspired by [designbookmark.com/motion](https://designbookmark.com/motion): `plan-switch`, `letter-limit`, `pull-cord`, `morph-tooltip`, `file-drop`, `morph-island`, `goo-menu`, `jelly-slider`, `hold-publish`, `rubber-dock`, `marker-text`, `word-roll`, `weight-wave`, `read-along`, `ghost-suggestion`, `goo-thinking`, `streaming-reply`, `like-burst`, `loading-success`, `star-rating`, `detent-dial`, `face-id`, `pagination-dots`, `tag-input`, `password-strength`. The fourth gallery adds 50 more, including spring dropdowns, hold and slide confirmation, a Siri orb, notification stacks, a wheel picker, a signature pad, a dot-matrix canvas, a liquid-metal button and a laser border, inspired by [threeui](https://github.com/MengTo/threeui) and designbookmark. Sources live in `registry/finesse/` and are built into `docs/r/` by `scripts/build-registry.mjs`. Every component card in the live gallery also has a copy-TSX button.
 
+## Made in Blender
+
+Four components carry real 3D work, modelled and animated in Blender entirely from Python:
+
+| agent-bot | vault-lock | parcel-box | turntable |
+| --- | --- | --- | --- |
+| ![agent bot](docs/assets/blender/agent-bot.gif) | ![vault lock](docs/assets/blender/vault-lock.gif) | ![parcel box](docs/assets/blender/parcel-box.gif) | ![turntable](docs/assets/blender/turntable.gif) |
+
+- `agent-bot` - a realtime Three.js assistant (165 KB GLB, three baked clips). `state` crossfades idle / thinking / done, the head follows the pointer, and the glow reads your `--primary` token.
+- `vault-lock`, `parcel-box`, `turntable` - path-traced frames in one transparent atlas (270-370 KB each). No WebGL and no runtime library: a frame is a CSS `translate`.
+
+```bash
+npx shadcn@latest add https://delevski.github.io/finesse/r/agent-bot.json
+```
+
+Everything regenerates from [`blender/scenes.py`](blender/scenes.py) with Blender 5.3 - change the palette or a pose and render again:
+
+```bash
+blender --background --python blender/scenes.py -- vault-lock            # final atlas
+blender --background --python blender/scenes.py -- all --preview --out . # quick low-sample stills
+```
+
+When to render, when to go realtime, and how to keep either one light: [`references/blender-motion.md`](skills/finesse/references/blender-motion.md).
+
 ## What's inside
 
 ```
@@ -72,12 +96,14 @@ skills/finesse/
     states.md                   pending / empty / error / retry patterns (copy-paste React)
     motion-recipes.md           Framer Motion + CSS recipes with a timing vocabulary
     advanced-motion.md          signature animations: Three.js scenes, eyeball switch, ripple, magnetic hover
+    blender-motion.md           Blender to browser: render atlases, GLB clips, budgets and fallbacks
     rtl.md                      the complete RTL checklist: logical props, icon mirroring, bidi, Hebrew fonts
     shadcn-theme.md             semantic tokens, elevation scale, dark mode done right
     review-checklist.md         pre-ship self-review
   examples/before-after/        default output vs the finesse version, side by side
 AGENTS.md                       condensed rules for Codex and generic agents
 cursor/rules/finesse.mdc        always-on Cursor rule
+blender/scenes.py               source of every 3D model, pose and render
 docs/                           the live gallery (GitHub Pages)
 ```
 

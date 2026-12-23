@@ -28,7 +28,7 @@ Any MCP client that supports the streamable HTTP transport can use the same URL.
 
 | tool | what it does |
 | --- | --- |
-| `list_components` | Lists all 94 components (name, English + Hebrew title). |
+| `list_components` | Lists all 98 components (name, English + Hebrew title). |
 | `search_components` | Keyword search over name/title/description, English or Hebrew. |
 | `get_component` | Full registry item for one component, including complete TSX source. |
 | `get_usage` | Install instructions (`npx shadcn@latest add .../r/<name>.json`), RTL notes. |

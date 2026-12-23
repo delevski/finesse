@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Heebo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 :root{
   --bg:#0a0c0f; --bg-soft:#10141a; --card:#131922; --card-2:#182030;
@@ -1129,6 +1129,31 @@ header h1,header .tag,header .badge{position:relative}
 #gallery4>.demo{min-width:0}
 #gallery4 .stage-inner{display:flex;flex-direction:column;align-items:center;gap:10px}
 @media(min-width:1100px){#gallery4{grid-template-columns:repeat(2,minmax(0,1fr))}#gallery4 .stage{padding:22px;min-height:280px}#gallery4 .demo-bar{padding:12px;gap:6px}#gallery4 .demo-title{font-size:12px}#gallery4 .tsx-btn{font-size:11px}}
+/* blender section */
+.b3-grid{display:grid;gap:18px}
+#blender .stage{padding:22px}
+#blender .stage-inner{display:flex;flex-direction:column;align-items:center;gap:12px}
+#blender .sec-sub a{color:var(--accent)}
+.b3-reel,.b3-bot{position:relative;width:min(280px,100%);aspect-ratio:1;overflow:hidden}
+.b3-reel img{position:absolute;left:0;top:0;max-width:none;opacity:0;transition:opacity .3s;will-change:transform}
+.b3-reel.ready img{opacity:1}
+.b3-reel:not(.ready)::before{content:"";position:absolute;inset:14%;border-radius:22px;background:var(--card-2);animation:b3pulse 1.4s ease-in-out infinite}
+.b3-reel .replay{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;z-index:1}
+.b3-drag{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:18px}
+.b3-drag:active{cursor:grabbing}
+.b3-drag:focus-visible,#blender button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.b3-bot img{position:absolute;inset:0;width:100%;height:100%}
+.b3-bot canvas{position:absolute;inset:0}
+.b3-bot.ready img{display:none}
+#blender [hidden]{display:none}
+.b3-status{font-size:14px;color:var(--text);margin:0}
+.b3-note{font-size:12.5px;color:var(--faint);margin:0;text-align:center}
+.b3-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.b3-row .g4-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.b3-row .g4-btn:disabled{opacity:.45;cursor:not-allowed}
+@keyframes b3pulse{50%{opacity:.45}}
+@media(min-width:760px){.b3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.b3-reel:not(.ready)::before{animation:none}}
 </style>
 <meta property="og:title" content="finesse. - a design skill for coding agents">
 <meta property="og:description" content="Polished, animated, RTL-aware interfaces in Next.js + shadcn/ui - instead of library defaults.">
@@ -1137,7 +1162,7 @@ header h1,header .tag,header .badge{position:relative}
 <meta property="og:url" content="https://finesse-demo.orworkdelevski.workers.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="finesse. - a design skill for coding agents">
-<meta name="twitter:description" content="94 animated RTL Hebrew components for shadcn/ui - copy TSX in one click.">
+<meta name="twitter:description" content="98 animated RTL Hebrew components for shadcn/ui - copy TSX in one click.">
 <meta name="twitter:image" content="https://finesse-demo.orworkdelevski.workers.dev/social-preview.png">
 </head>
 <body>
@@ -1164,8 +1189,8 @@ header h1,header .tag,header .badge{position:relative}
     </a>
   </div>
   <div class="stats">
-    <div class="stat"><b>108</b><span>live demos</span></div>
-    <div class="stat"><b>94</b><span>registry components</span></div>
+    <div class="stat"><b>112</b><span>live demos</span></div>
+    <div class="stat"><b>98</b><span>registry components</span></div>
     <div class="stat"><b>RTL</b><span>Hebrew built in</span></div>
     <div class="stat"><b>MIT</b><span>free forever</span></div>
   </div>
@@ -1180,6 +1205,7 @@ header h1,header .tag,header .badge{position:relative}
 </header>
 <nav class="site-nav" dir="rtl" lang="he" aria-label="ניווט בגלריות">
   <button class="nav-fold" id="navFold" type="button" aria-label="כווץ או הרחב תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  <a href="#blender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12v9.5M12 12l8.5-4.7M12 12 3.5 7.3"/></svg><span class="nl"><span class="s">בלנדר</span><span class="f">בלנדר · חדש</span></span></a>
   <a href="#signature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8L12 3z"/><path d="M18.5 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg><span class="nl"><span class="s">חתימה</span><span class="f">אנימציות חתימה</span></span></a>
   <a href="#gallery2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span class="nl"><span class="s">גלריה 2</span><span class="f">גלריה 2</span></span></a>
   <a href="#gallery3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.2 5.3 5.8.5-4.4 3.8 1.3 5.6-4.9-3-4.9 3 1.3-5.6L4 8.8l5.8-.5L12 3z"/></svg><span class="nl"><span class="s">גלריה 3</span><span class="f">גלריה 3 · 25 חדשות</span></span></a>
@@ -1187,6 +1213,60 @@ header h1,header .tag,header .badge{position:relative}
   <a href="#demos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="m10.5 9 4 2-4 2z" fill="currentColor" stroke="none"/><path d="M9 21h6"/></svg><span class="nl"><span class="s">הדמיות</span><span class="f">הדמיות נוספות</span></span></a>
   <a href="https://github.com/delevski/finesse" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span class="nl"><span class="s">GitHub</span><span class="f">GitHub</span></span></a>
 </nav>
+
+<section id="blender" dir="rtl" lang="he" class="heb">
+  <div class="sec-head rv"><span class="sec-num">3D</span><h2>נבנה בבלנדר, חי בדפדפן</h2></div>
+  <p class="sec-sub rv">ארבע קומפוננטות חדשות עם מודלים שנבנו בבלנדר מקוד פייתון. שלוש מהן רינדורים מלאים שמתנגנים בלי WebGL, ואחת היא רובוט תלת־ממדי בזמן אמת. קוד המקור של המודלים <a href="https://github.com/delevski/finesse/blob/main/blender/scenes.py" target="_blank" rel="noopener">נמצא בריפו</a>.</p>
+  <div class="b3-grid">
+  <div class="demo rv">
+      <div class="demo-bar">
+        <span class="demo-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12v9.5M12 12l8.5-4.7M12 12 3.5 7.3"/></svg><span dir="ltr">agent-bot.tsx</span></span>
+        <button class="tsx-btn" data-tsx="agent-bot" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>העתק TSX</button>
+      </div>
+      <div class="stage"><div class="stage-inner">
+        <div class="b3-bot" id="b3-bot" aria-hidden="true"><img alt=""></div>
+        <p class="b3-status" id="b3-botStatus" role="status">הסוכן מוכן</p>
+        <div class="b3-row" id="b3-botSeg"><button class="g4-btn" type="button" aria-pressed="true" data-s="idle">מוכן</button><button class="g4-btn" type="button" aria-pressed="false" data-s="thinking">חושב</button><button class="g4-btn" type="button" aria-pressed="false" data-s="done">סיים</button></div>
+        <button class="replay" id="b3-botRetry" type="button" hidden>התלת־ממד לא נטען - נסו שוב</button>
+        <p class="b3-note">הזיזו את הסמן: הראש עוקב גם באמצע אנימציה</p>
+      </div></div>
+    </div>
+  <div class="demo rv">
+      <div class="demo-bar">
+        <span class="demo-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12v9.5M12 12l8.5-4.7M12 12 3.5 7.3"/></svg><span dir="ltr">vault-lock.tsx</span></span>
+        <button class="tsx-btn" data-tsx="vault-lock" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>העתק TSX</button>
+      </div>
+      <div class="stage"><div class="stage-inner">
+        <div class="b3-reel" id="b3-vault-lock" dir="ltr"><img alt="" draggable="false" style="width:800%"></div>
+        <p class="b3-status" id="b3-lockStatus" role="status">הכספת נעולה</p>
+        <div class="b3-row"><button class="g4-btn" id="b3-lockBtn" type="button">פתיחה</button></div>
+        <p class="b3-note">לחצו שוב באמצע הדרך: התנועה מתהפכת מאותו פריים</p>
+      </div></div>
+    </div>
+  <div class="demo rv">
+      <div class="demo-bar">
+        <span class="demo-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12v9.5M12 12l8.5-4.7M12 12 3.5 7.3"/></svg><span dir="ltr">turntable.tsx</span></span>
+        <button class="tsx-btn" data-tsx="turntable" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>העתק TSX</button>
+      </div>
+      <div class="stage"><div class="stage-inner">
+        <div class="b3-reel b3-drag" id="b3-turntable" dir="ltr" tabindex="0" role="slider" aria-label="סיבוב המוצר" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><img alt="" draggable="false" style="width:800%"></div>
+        <p class="b3-note">גררו או זרקו הצידה, או השתמשו בחצים במקלדת</p>
+      </div></div>
+    </div>
+  <div class="demo rv">
+      <div class="demo-bar">
+        <span class="demo-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M12 12v9.5M12 12l8.5-4.7M12 12 3.5 7.3"/></svg><span dir="ltr">parcel-box.tsx</span></span>
+        <button class="tsx-btn" data-tsx="parcel-box" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>העתק TSX</button>
+      </div>
+      <div class="stage"><div class="stage-inner">
+        <div class="b3-reel" id="b3-parcel-box" dir="ltr"><img alt="" draggable="false" style="width:800%"></div>
+        <p class="b3-status" id="b3-boxStatus" role="status">עוד אין כאן כלום - הקופסה מחכה</p>
+        <div class="b3-row"><button class="g4-btn" id="b3-boxAdd" type="button">הוספת פריט</button><button class="g4-btn" id="b3-boxClear" type="button" disabled title="אין מה לרוקן">ריקון</button></div>
+        <p class="b3-note">מצב ריק שמשתלם לצאת ממנו</p>
+      </div></div>
+    </div>
+  </div>
+</section>
 
 <section id="signature" dir="rtl" lang="he" class="heb">
   <div class="sec-head rv"><span class="sec-num">01</span><h2>אנימציות חתימה - השכבה המתקדמת</h2></div>
@@ -5432,6 +5512,119 @@ const SPR4="cubic-bezier(.2,1.5,.3,1)";
   q4("#crtBtn").addEventListener("click",boot);boot();
 })();
 })();
+</script>
+
+<script type="module">
+/* ============ blender: pre-rendered reels + realtime bot ============ */
+const $b=id=>document.getElementById("b3-"+id);
+const RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// The demo worker serves only this page, so there the assets come from GitHub Pages.
+const ASSETS=(location.hostname.endsWith("workers.dev")?"https://delevski.github.io/finesse/":"")+"assets/blender/";
+
+/* One atlas behind a square window; a frame is a translate. */
+function reel(name,rows){
+  const host=$b(name),img=host.querySelector("img"),cols=8;
+  const r={host,frame:0,ready:false,onReady(){},show(f){
+    r.frame=f;const i=Math.round(f)%(cols*rows);
+    img.style.transform=`translate(${-(i%cols)/cols*100}%,${-Math.floor(i/cols)/rows*100}%)`;}};
+  const load=()=>{img.src=ASSETS+name+".webp";};
+  img.onload=()=>{r.ready=true;host.classList.add("ready");r.onReady();};
+  img.onerror=()=>{const b=document.createElement("button");b.type="button";b.className="replay";b.textContent="הטעינה נכשלה - נסו שוב";
+    b.onclick=()=>{b.remove();img.removeAttribute("src");load();};host.appendChild(b);};
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();load();}},{rootMargin:"400px"}).observe(host);
+  return r;
+}
+/* Plays toward a target frame; a new target mid-way reverses from where it is. */
+function player(r,last,fps){
+  let raf=0,target=0;
+  const run=()=>{
+    cancelAnimationFrame(raf);
+    if(RED||!r.ready){r.show(target);return;}
+    let t0=performance.now();
+    raf=requestAnimationFrame(function tick(now){
+      const step=Math.min(Math.max(now-t0,0),64)/1000*fps;t0=now;
+      const left=target-r.frame;
+      r.show(Math.abs(left)<=step?target:r.frame+Math.sign(left)*step);
+      if(r.frame!==target)raf=requestAnimationFrame(tick);
+    });
+  };
+  return on=>{target=on?last:0;run();};
+}
+
+/* vault lock */
+{const play=player(reel("vault-lock",5),39,34),btn=$b("lockBtn");let open=false;
+  btn.addEventListener("click",()=>{open=!open;play(open);
+    btn.textContent=open?"נעילה":"פתיחה";$b("lockStatus").textContent=open?"הכספת פתוחה":"הכספת נעולה";});}
+
+/* parcel box */
+{const play=player(reel("parcel-box",5),39,30),clear=$b("boxClear");let n=0;
+  const sync=()=>{play(n>0);clear.disabled=!n;clear.title=n?"":"אין מה לרוקן";
+    $b("boxStatus").textContent=n?(n===1?"פריט אחד הגיע":n+" פריטים הגיעו"):"עוד אין כאן כלום - הקופסה מחכה";};
+  $b("boxAdd").addEventListener("click",()=>{n++;sync();});
+  clear.addEventListener("click",()=>{n=0;sync();});}
+
+/* turntable */
+{const r=reel("turntable",6),h=r.host,FR=420;let a=0,v=0,raf=0,x=0,at=0,greeted=false;
+  const show=d=>{a=((d%360)+360)%360;r.show(Math.round(a/360*48)%48);h.setAttribute("aria-valuenow",Math.round(a)%360);};
+  const coast=()=>{let t0=performance.now();cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(function tick(now){const dt=Math.min(Math.max(now-t0,0),64);t0=now;
+      show(a+v*dt);v*=Math.exp(-dt/FR);if(Math.abs(v)>.004)raf=requestAnimationFrame(tick);});};
+  r.onReady=()=>new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
+    if(!greeted&&!RED){v=360/FR;coast();}},{threshold:.6}).observe(h);
+  h.addEventListener("pointerdown",e=>{if(!r.ready)return;cancelAnimationFrame(raf);h.setPointerCapture(e.pointerId);x=e.clientX;at=e.timeStamp;v=0;greeted=true;});
+  h.addEventListener("pointermove",e=>{if(!h.hasPointerCapture(e.pointerId))return;
+    const d=(e.clientX-x)/h.clientWidth*270;v=v*.6+d/Math.max(e.timeStamp-at,1)*.4;x=e.clientX;at=e.timeStamp;show(a+d);});
+  h.addEventListener("lostpointercapture",e=>{if(e.timeStamp-at<90&&!RED)coast();});
+  h.addEventListener("keydown",e=>{const s={ArrowRight:15,ArrowUp:15,ArrowLeft:-15,ArrowDown:-15}[e.key];
+    if(!s&&e.key!=="Home")return;e.preventDefault();cancelAnimationFrame(raf);greeted=true;show(s?a+s:0);});}
+
+/* agent bot */
+{const host=$b("bot"),retry=$b("botRetry"),seg=[...$b("botSeg").children];
+  const LABEL={idle:"הסוכן מוכן",thinking:"הסוכן חושב",done:"הסוכן סיים"};
+  let state="idle",play=()=>{};
+  host.querySelector("img").src=ASSETS+"agent-bot.webp";
+  seg.forEach(b=>b.addEventListener("click",()=>{state=b.dataset.s;$b("botStatus").textContent=LABEL[state];
+    seg.forEach(o=>o.setAttribute("aria-pressed",o===b));play(state);}));
+  async function init(){
+    const [THREE,{GLTFLoader},{RoomEnvironment}]=await Promise.all([import("three"),import("three/addons/loaders/GLTFLoader.js"),import("three/addons/environments/RoomEnvironment.js")]);
+    const gltf=await new GLTFLoader().loadAsync(ASSETS+"agent-bot.glb");
+    let gl;
+    try{gl=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});}
+    catch(e){return;} // no WebGL: the poster stays
+    gl.setPixelRatio(Math.min(devicePixelRatio,1.75));gl.toneMapping=THREE.NeutralToneMapping;
+    host.appendChild(gl.domElement);
+    const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(gl);
+    scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.7;
+    const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-3,4,4);scene.add(key,gltf.scene);
+    const cam=new THREE.PerspectiveCamera(26,1,.1,30);cam.position.set(0,.5,6.8);cam.lookAt(0,.1,0);
+    const look=new THREE.Group(),head=gltf.scene.getObjectByName("Head");head.parent.add(look);look.add(head);
+    const accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+    gltf.scene.traverse(o=>{if(o.isMesh&&o.material.name==="accent"){o.material.color.set(accent);o.material.emissive.set(accent);o.material.emissiveIntensity=.7;}});
+    const mixer=new THREE.AnimationMixer(gltf.scene);
+    const act=Object.fromEntries(gltf.animations.map(c=>[c.name,mixer.clipAction(c)]));
+    act.done.setLoop(THREE.LoopOnce,1);act.done.clampWhenFinished=true;
+    const render=()=>gl.render(scene,cam);let cur=null;
+    play=s=>{const next=act[s];if(next===cur)return;
+      if(RED){mixer.stopAllAction();next.reset().play();mixer.update(s==="done"?next.getClip().duration:0);render();}
+      else{next.reset().play();if(cur)next.crossFadeFrom(cur,.35,false);}
+      cur=next;};
+    const ptr={x:0,y:0},cl=n=>Math.max(-1,Math.min(1,n));
+    if(!RED)addEventListener("pointermove",e=>{const b=host.getBoundingClientRect();
+      ptr.x=cl((e.clientX-b.left-b.width/2)/400);ptr.y=cl((e.clientY-b.top-b.height/2)/400);},{passive:true});
+    let raf=0,t0=0,visible=false;
+    const frame=now=>{const dt=Math.min(Math.max(now-t0,0)/1000,.05);t0=now;mixer.update(dt);
+      const k=1-Math.exp(-dt*7);look.rotation.y+=(ptr.x*.6-look.rotation.y)*k;look.rotation.x+=(ptr.y*.35-look.rotation.x)*k;
+      render();raf=requestAnimationFrame(frame);};
+    const sync=()=>{cancelAnimationFrame(raf);if(RED||!visible||document.hidden)return;t0=performance.now();raf=requestAnimationFrame(frame);};
+    play(state);
+    new ResizeObserver(()=>{gl.setSize(host.clientWidth,host.clientHeight);render();}).observe(host);
+    new IntersectionObserver(e=>{visible=e[0].isIntersecting;sync();}).observe(host);
+    document.addEventListener("visibilitychange",sync);
+    host.classList.add("ready");
+  }
+  const start=()=>{retry.hidden=true;init().catch(()=>{retry.hidden=false;});};
+  retry.addEventListener("click",start);
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();start();}},{rootMargin:"300px"}).observe(host);}
 </script>
 
 <!-- Cloudflare Web Analytics (cookieless; private dashboard). Token per hostname: worker vs GitHub Pages -->
